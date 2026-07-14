@@ -14,6 +14,7 @@ fn main() {
         let cmd = buffer.trim_end();
 
         match cmd {
+            "exit" => break,
             _ => println!("{}: command not found", cmd),
         }
     }
