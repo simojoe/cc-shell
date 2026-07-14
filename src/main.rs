@@ -1,4 +1,7 @@
-#[allow(unused_imports)]
+mod command;
+
+use command::Command;
+
 use std::io::{self, Write};
 
 fn main() {
@@ -13,9 +16,9 @@ fn main() {
         // Sanitize
         let cmd = buffer.trim_end();
 
-        match cmd {
-            "exit" => break,
-            _ => println!("{}: command not found", cmd),
+        match Command::parse(cmd) {
+            Command::Exit => break,
+            Command::Unknown => println!("{}: command not found", cmd),
         }
     }
 }
