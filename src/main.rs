@@ -6,14 +6,16 @@ fn main() {
     print!("$ ");
     io::stdout().flush().unwrap();
 
-    // Wait for user command
-    let mut buffer = String::new();
-    io::stdin().read_line(&mut buffer).unwrap();
+    loop {
+        // Wait for user command
+        let mut buffer = String::new();
+        io::stdin().read_line(&mut buffer).unwrap();
 
-    // Sanitize
-    let cmd = buffer.trim_end();
+        // Sanitize
+        let cmd = buffer.trim_end();
 
-    match cmd {
-        _ => print!("{}: command not found", cmd),
+        match cmd {
+            _ => print!("{}: command not found", cmd),
+        }
     }
 }
