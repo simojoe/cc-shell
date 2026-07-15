@@ -4,6 +4,8 @@ use command::Command;
 
 use std::io::{self, Write};
 
+const SHELL_COMMANDS: &[&str] = &["echo", "exit", "type"];
+
 fn main() {
     loop {
         print!("$ ");
@@ -18,6 +20,13 @@ fn main() {
             Command::Exit => break,
             Command::Unknown(input) => {
                 println!("{}: command not found", input)
+            }
+            Command::Type(input) => {
+                if SHELL_COMMANDS.contains(&input.as_str()) {
+                    println!("{} is a shell builtin", input)
+                } else {
+                    println!("{}: not found", input)
+                }
             }
         }
     }

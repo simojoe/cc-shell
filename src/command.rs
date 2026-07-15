@@ -2,6 +2,7 @@ pub enum Command {
     Echo(Vec<String>),
     Exit,
     Unknown(String),
+    Type(String),
 }
 
 impl Command {
@@ -13,6 +14,7 @@ impl Command {
         match cmd {
             "echo" => Command::Echo(args),
             "exit" => Command::Exit,
+            "type" => Command::Type(args.join(" ")),
             _ => Command::Unknown(input.trim_end().to_string()),
         }
     }
