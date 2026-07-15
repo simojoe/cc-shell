@@ -2,6 +2,7 @@ mod command;
 
 use command::Command;
 
+use std::env;
 use std::io::{self, Write};
 
 const SHELL_COMMANDS: &[&str] = &["echo", "exit", "type"];
@@ -14,6 +15,8 @@ fn main() {
         // Wait for user command
         let mut buffer = String::new();
         io::stdin().read_line(&mut buffer).unwrap();
+
+        println!("{:?}", env::var("PATH"));
 
         match Command::parse(&buffer) {
             Command::Echo(arg) => println!("{}", arg.join(" ")),
