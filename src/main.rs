@@ -13,12 +13,12 @@ fn main() {
         let mut buffer = String::new();
         io::stdin().read_line(&mut buffer).unwrap();
 
-        // Sanitize
-        let cmd = buffer.trim_end();
-
-        match Command::parse(cmd) {
+        match Command::parse(&buffer) {
+            Command::Echo(arg) => println!("{}", arg.join(" ")),
             Command::Exit => break,
-            Command::Unknown => println!("{}: command not found", cmd),
+            Command::Unknown(input) => {
+                println!("{}: command not found", input)
+            }
         }
     }
 }
