@@ -24,9 +24,19 @@ fn main() {
         let mut buffer = String::new();
         io::stdin().read_line(&mut buffer).unwrap();
 
-        match Command::parse(&buffer) {
+        match Command::parse(&buffer, &env_paths) {
             Command::Echo(arg) => println!("{}", arg.join(" ")),
             Command::Exit => break,
+            Command::ExternalProgram(cmd, args) => {
+                let output = std::process::Command::new(&cmd).args(&args).output();
+                match output {
+                    Ok(output) => {
+                        io::stdout().write_all(&output.stdout).unwrap();
+                        io::stderr().write_all(&output.stderr).unwrap();
+                    }
+                    Err(_err) => panic!(),
+                };
+            }
             Command::Unknown(input) => {
                 println!("{}: command not found", input)
             }
